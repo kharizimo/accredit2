@@ -13,6 +13,10 @@ scratch. This page gets rid of all links and provides the needed markup only.
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="assets/plugins/fontawesome-free/css/all.min.css">
+  <!-- Select2 -->
+  <link rel="stylesheet" href="assets/plugins/select2/css/select2.min.css">
+  <link rel="stylesheet" href="assets/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+  
   <!-- Theme style -->
   <link rel="stylesheet" href="assets/dist/css/adminlte.min.css">
   <!-- AOS Animation Library -->
@@ -26,13 +30,13 @@ scratch. This page gets rid of all links and provides the needed markup only.
   <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper" >
     <!-- Content Header (Page header) -->
-    <div class="content-header">
+    <div class="content-header ">
       <div class="container">
         <div class="row mb-2">
           <div class="col-sm-6">
             <h1 class="m-0"> <?= $title ?></h1>
           </div><!-- /.col -->
-          <div class="col-sm-6">
+          <div class="col-sm-6  <?= !isset($_SESSION['user-id']) ?'d-none':'' ?>">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item"><a href="./">Accueil</a></li>
               <li class="breadcrumb-item active"><?= $title ?></li>
@@ -61,6 +65,8 @@ scratch. This page gets rid of all links and provides the needed markup only.
 
 <!-- jQuery -->
 <script src="assets/plugins/jquery/jquery.min.js"></script>
+<!-- Select2 -->
+<script src="assets/plugins/select2/js/select2.full.min.js"></script>
 <!-- Bootstrap 4 -->
 <script src="assets/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="assets/plugins/chart.js/Chart.min.js"></script>
@@ -69,6 +75,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
 <!-- AdminLTE for demo purposes -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
   <script>
+    $('.select2').select2()
     AOS.init();
   </script>
 </body>

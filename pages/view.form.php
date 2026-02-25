@@ -14,9 +14,7 @@
         <div class="card-body">
             <b>Zones de couverture</b>
             <ul>
-                <?= array_reduce(json_decode($demande->zone_couverture),function($carry,$item){
-                    return $carry."<li>$item</li>";
-                },'') ?>
+                
             </ul>
             <b>Sites d'intervention prioritaires</b>
             <ul>

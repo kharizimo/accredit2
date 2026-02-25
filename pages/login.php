@@ -13,3 +13,4 @@
         <a href="register">S'inscrire</a>
     </form>
 </div></div></div>
+<?php $title="Connexion" ?>

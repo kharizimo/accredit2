@@ -1,16 +1,17 @@
 <?php
-require '../../config.php';
-require '../../phpqrcode/qrlib.php';
+require '../config.php';
+require '../libs/phpqrcode/qrlib.php';
+
+
+$data=$cn->query("select * from v_note_accredit where id=$id")->fetch();
+$rh=json_decode($data->rh);
+$nbr=count($rh);
 
 ob_start();
-QRcode::png("https://monsite.com", null);
+QRcode::png("$data->user_nom $data->email - $data->epidemie_lib $data->instance_lib", null);
 $image_data = ob_get_contents();
 ob_end_clean();
 $base64 = base64_encode($image_data);
-
-$data=$cn->query("select * from v_demande where id=$id")->fetch();
-$rh=json_decode($data->rh);
-$nbr=count($rh);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -48,7 +49,7 @@ $nbr=count($rh);
         <div class="content">
             <table class="header">
                 <tr>
-                    <td><img src="gouv-logo.jpg" width="100" alt=""></td>
+                    <td><img src="../assets/img/gouv-logo.jpg" width="100" alt=""></td>
                     <td> 
                         <div class="ministere"><small>MINISTERE DE SANTE PUBLIQUE, HYGIENE ET PREVOYANCE SOCIALE</small></div>
                         <div class="ets" style="color:orangered">INSTITUT NATIONALE DE SANTE PUBLIQUE</div>
@@ -56,7 +57,7 @@ $nbr=count($rh);
                         <hr>
                         
                     </td>
-                    <td><img src="insp-logo.jpg" width="100" alt=""></td>
+                    <td><img src="../assets/img/insp-logo.jpg" width="100" alt=""></td>
                 </tr>
             </table>
             <div class="body">
@@ -83,7 +84,7 @@ $nbr=count($rh);
                     <?php ob_start(); ?>
                         <td rowspan="<?= $nbr ?>">
                             <ul>
-                                <?= array_reduce(json_decode($data->zone_couverture),function($carry,$item){
+                                <?= array_reduce(json_decode($data->zones),function($carry,$item){
                                     return $carry.'<li>'.$item.'</li>';
                                 },'') ?>
                             </ul>
@@ -112,7 +113,7 @@ $nbr=count($rh);
                 <table class="w-100"><tr>
                     <td width="50%"><img src="data:image/png;base64,<?= $base64 ?>"   alt=""></td>
                     <td width="50%" style="text-align: center; margin-top:100px">
-                        Fait Kinshasa, le <?= date('d/m/Y') ?> <br><br>
+                        Fait Kinshasa, le <?php $date=new DateTime($data->update_at);echo $date->format('d/m/Y') ?> <br><br>
                         <b><?= $data->sign_nom ?></b><br>
                         <span><?= $data->sign_titre ?></span>
                     </td>

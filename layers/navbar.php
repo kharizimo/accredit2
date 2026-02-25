@@ -1,5 +1,5 @@
 <!-- Navbar -->
-  <nav class="main-header navbar navbar-expand navbar-dark">
+  <nav class="main-header navbar navbar-expand navbar-dark <?= !isset($_SESSION['user-id']) ?'d-none':'' ?>">
     <div class="container">
       <a href="./" class="navbar-brand">
         <img src="assets/dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
@@ -14,9 +14,13 @@
         <!-- Left navbar links -->
         <ul class="navbar-nav">
           <li class="nav-item"><a href="./" class="nav-link">Accueil</a></li>
-          <li class="nav-item"><a href="list-epidemie" class="nav-link">Epidémies</a></li>
           <li class="nav-item"><a href="list-demande" class="nav-link">Mes demandes</a></li>
-          <li class="nav-item d-none"><a href="stat" class="nav-link">Statistiques</a></li>
+          <?php if($_user->role=='Editeur'): ?>
+          <li class="nav-item"><a href="list-epidemie" class="nav-link">Epidémies</a></li>
+          <?php endif?>
+          <?php if($_user->role=='Point Focal'): ?>
+          <li class="nav-item"><a href="users" class="nav-link">Utilisateurs</a></li>
+          <?php endif?>
         </ul>
       </div>
 

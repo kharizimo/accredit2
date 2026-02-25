@@ -22,8 +22,8 @@ create or replace table user(
     email varchar(100),
     telephone varchar(100),
     pwd varchar(100),
-    profile varchar(100),
-    role varchar(100),
+    profile enum('Interne','Externe') default 'Externe',
+    role enum('Viewer','Editeur','Evaluateur','Point Focal','Agent','IM') ,
     statut enum('Actif','Inactif') default 'Actif',
     create_at datetime default current_timestamp,
     update_at datetime default current_timestamp on update current_timestamp,
@@ -64,7 +64,7 @@ create or replace table demande(
     user_id int references user(id),
     extension json default '{}',
     domaine_intervention json default '[]',
-    zone_couverture json default '["KINSHASA","BULAPE","KANANGA"]',
+    zones json default '[]',
     site_intervention json default '[]',
     modalite json,
     rh json default '[]',
@@ -78,7 +78,6 @@ create or replace table demande(
     pf_national varchar(100) default '',
     pf_provincial varchar(100) default '',
     pf_local varchar(100) default '',
-    signataire_id int references signataire_accredit(id),
     raison_refus text,
     obs text,
     etat enum('En cours','Accepté','Refusé') default 'En cours',
@@ -90,13 +89,22 @@ SELECT
 d.*,
 CONCAT(u.titre,' ',u.nom,' ',prenom) user_nom,telephone,email,
 e.lib epidemie_lib,i.lib instance_lib,
-o.nom org_nom,o.type_acteur org_type,o.siege org_siege,
-s.nom sign_nom, s.titre sign_titre
- FROM demande d
+o.nom org_nom,o.type_acteur org_type,o.siege org_siege
+FROM demande d
 JOIN user u ON u.id=d.user_id
  JOIN instance i ON i.id=d.instance_id
  join epidemie e on e.id=i.epidemie_id
  join organisation o on o.id=u.organisation_id
- left join signataire_accredit s on d.signataire_id=s.id
 ;
 
+create or replace table note_accredit(
+    id int(5) zerofill auto_increment primary key,
+    demande_id int references demande(id),
+    signataire_id int references signataire_accredit(id)
+);
+
+create or replace view v_note_accredit as
+select 
+d.*,n.signataire_id,s.nom sign_nom,s.titre sign_titre
+from v_demande d join note_accredit n on n.demande_id=d.id
+join signataire_accredit s on s.id=n.signataire_id;

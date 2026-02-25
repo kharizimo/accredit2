@@ -1,5 +1,10 @@
 <?php 
-$_SESSION['user-id']=1;
+
+if(!isset($_SESSION['user-id'])){
+    header('location:login');
+    exit();
+}
+
 $vague=$cn->query('select v.*,e.lib epidemie_lib from instance v join epidemie e on e.id=v.epidemie_id')->fetchAll();
 $demandes=$cn->query('select d.*,v.lib as instance_lib,e.lib as epidemie_lib from demande d join instance v on v.id=d.instance_id join epidemie e on e.id=v.epidemie_id where user_id='.$_SESSION['user-id'])->fetchAll();
 
@@ -68,7 +73,7 @@ $demande_rejete=$cn->query("select count(*) nbr from demande where etat='Refusé
           <dl><dt>Date de début</dt><dd><?= $v->create_at ?></dd></dl>
         </p>
         <p><?= $v->obs ?></p>
-         <a href="engine/form/new?id=<?= $v->id ?>" class="btn btn-outline-success float-right">Demander accreditation</a>
+         <a href="form?id=<?= $v->id ?>" class="btn btn-outline-success float-right">Demander accreditation</a>
        </div>
       </div>
       <?php endforeach ?>

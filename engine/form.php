@@ -1,78 +1,46 @@
 <?php 
-if($_a=='new'){
-    unset($_SESSION['form']);
-    $_SESSION['form']['instance_id']=$id;
-    $_SESSION['form']['user_id']=$_SESSION['user-id'];
-    $l='form';
+if($_a=='submit'){
+    $zones="[]";
+    $sql="insert into demande(
+        user_id,
+        instance_id,
+        domaine_intervention,
+        site_intervention,
+        zones,
+        modalite,
+        budget,
+        date_debut,
+        date_fin,
+        date_debut_est,
+        date_fin_est,
+        engagement,
+        pf_national,
+        pf_provincial,
+        pf_local,
+        rh,
+        rm,
+        obs
+    ) values({$_SESSION['user-id']},$id,";
+    $sql.="'".str_replace("'","\'",json_encode($domaine_intervention,JSON_UNESCAPED_UNICODE))."',";
+    $sql.="'".str_replace("'","\'",json_encode($site_intervention,JSON_UNESCAPED_UNICODE))."',";
+    $sql.="'".str_replace("'","\'",$zones)."',";
+    $sql.="'".str_replace("'","\'",json_encode($modalite,JSON_UNESCAPED_UNICODE))."',";
+    $sql.="'".$budget."',";
+    $sql.="'".$date_debut_est."',";
+    $sql.="'".$date_fin_est."',";
+    $sql.="'".$date_debut_est."',";
+    $sql.="'".$date_fin_est."',";
+    $sql.="'".str_replace("'","\'",json_encode($engagement,JSON_UNESCAPED_UNICODE))."',";
+    $sql.="'".str_replace("'","\'",$pf_national)."',";
+    $sql.="'".str_replace("'","\'",$pf_provincial)."',";
+    $sql.="'".str_replace("'","\'",$pf_local)."',";
+    $sql.="'".str_replace("'","\'",$rh)."',";
+    $sql.="'".str_replace("'","\'",$rm)."',";
+    $sql.="'".str_replace("'","\'",$obs)."')";
     
-}
-if($_a=='next'){
-    switch($step):
-        case 1:
-            $_SESSION['form']['domaine_intervention']=$domaine_intervention;
-            $_SESSION['form']['site_intervention']=$site_intervention;
-            $_SESSION['form']['zone_couverture']??=[];
-            break;
-        case 2:
-            $_SESSION['form']['rh']??=[];
-            $_SESSION['form']['rm']??=[];
-        case 3: 
-            $_SESSION['form']['modalite']=$modalite;
-            $_SESSION['form']['budget']=$budget;
-            $_SESSION['form']['date_debut_est']=$date_debut_est;
-            $_SESSION['form']['date_fin_est']=$date_fin_est;
-            break;
-        case 4:
-            $_SESSION['form']['engagement']=$engagement;
-            $_SESSION['form']['pf_national']=$pf_national;
-            $_SESSION['form']['pf_provincial']=$pf_provincial;
-            $_SESSION['form']['pf_local']=$pf_local;
-            $_SESSION['form']['obs']=$obs;
-
-            extract($_SESSION['form']);
-
-            $sql="insert into demande(
-                user_id,
-                instance_id,
-                domaine_intervention,
-                site_intervention,
-                zone_couverture,
-                modalite,
-                budget,
-                date_debut,
-                date_fin,
-                date_debut_est,
-                date_fin_est,
-                engagement,
-                pf_national,
-                pf_provincial,
-                pf_local,
-                rh,
-                rm,
-                obs
-            ) values($user_id,$instance_id,";
-            $sql.="'".json_encode($domaine_intervention)."',";
-            $sql.="'".json_encode($site_intervention)."',";
-            $sql.="'".json_encode($zone_couverture)."',";
-            $sql.="'".json_encode($modalite)."',";
-            $sql.="'".$budget."',";
-            $sql.="'".$date_debut_est."',";
-            $sql.="'".$date_fin_est."',";
-            $sql.="'".$date_debut_est."',";
-            $sql.="'".$date_fin_est."',";
-            $sql.="'".json_encode($engagement)."',";
-            $sql.="'".$pf_national."',";
-            $sql.="'".$pf_provincial."',";
-            $sql.="'".$pf_local."',";
-            $sql.="'".json_encode($rh)."',";
-            $sql.="'".json_encode($rm)."',";
-            $sql.="'".$obs."')";
-            
-            echo $sql;
-            $cn->exec($sql); 
-    endswitch;
-    $step++;
-    $l=($step<=4)?"form?step=$step":"form-success";
+    
+    $cn->exec($sql); 
+    $l="form-success";
 }
 if($_a=='add-zone'){
     // Ajax
@@ -80,8 +48,25 @@ if($_a=='add-zone'){
 }
 if($_a=='zone-sante'){
     // ajax
-    $r=$cn->query("select * from zone_sante where province='$province'")->fetchAll();
-    echo json_encode($r);
+    $ret=[];
+    $tmp=json_decode($cn->query("select zones from instance where id=$id")->fetch()->zones,true);
+    foreach($tmp as $t){
+        if($t['province']==$province){
+            $ret['zones']=$t['zones'];
+            break;
+        }
+    }
+    $tmp=$cn->query("select zone,province from zone_sante where province='$province'")->fetchAll();
+    
+    foreach($tmp as $t){
+        if($t->province==$province){
+            if(!in_array($t->zone,$ret['zones'])){
+                $ret['autres'][]=$t->zone;
+            }
+        }
+    }
+    
+    echo json_encode($ret);
 }
 if($_a=='add-rh'){
     // ajax

@@ -1,7 +1,7 @@
 <?php
 if($_a=='logout'){
     session_destroy();
-    header('location:login');
+    $l='login';
 }
 if($_a=='login'){
     $sql="select * from user where email='$email' and pwd='$pwd'";
@@ -20,9 +20,14 @@ if($_a=='register'){
             $cn->exec($sql);
             $organisation_id=$cn->lastInsertId();
         }
-        $sql="insert into user(titre,nom,prenom,email,pwd,telephone,organisation_id) values('$titre','$nom','$prenom','$email','$pwd','$telephone',$organisation_id)";
+        $sql="insert into user(titre,nom,prenom,email,pwd,telephone,organisation_id,role) values('$titre','$nom','$prenom','$email','$pwd','$telephone',$organisation_id,'Point Focal')";
         $cn->exec($sql);
         $l='login';
     }
-    header("location:$l");
+}
+if($_a=='add'){
+    $pwd=rand('100000','999999');
+    $sql="insert into user(titre,nom,prenom,email,pwd,telephone,organisation_id,role) values('$titre','$nom','$prenom','$email','$pwd','$telephone',$organisation_id,'Agent')";
+    $cn->exec($sql);
+    $l='users';
 }

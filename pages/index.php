@@ -9,10 +9,13 @@ $vague=$cn->query('select v.*,e.lib epidemie_lib from instance v join epidemie e
 $demandes=$cn->query('select d.*,v.lib as instance_lib,e.lib as epidemie_lib from demande d join instance v on v.id=d.instance_id join epidemie e on e.id=v.epidemie_id where user_id='.$_SESSION['user-id'])->fetchAll();
 
 $clause='1';
-$demande_all=$cn->query("select count(*) nbr from demande where $clause")->fetch()->nbr;
-$demande_en_cours=$cn->query("select count(*) nbr from demande where etat='En cours' and $clause")->fetch()->nbr;
-$demande_accepte=$cn->query("select count(*) nbr from demande where etat='Accepté' and  $clause")->fetch()->nbr;
-$demande_rejete=$cn->query("select count(*) nbr from demande where etat='Refusé' and  $clause")->fetch()->nbr;
+if($_user->org_nom!='INSP'){
+  $clause="org_id=$_user->organisation_id";
+}
+$demande_all=$cn->query("select count(*) nbr from v_demande where $clause")->fetch()->nbr;
+$demande_en_cours=$cn->query("select count(*) nbr from v_demande where etat='En cours' and $clause")->fetch()->nbr;
+$demande_accepte=$cn->query("select count(*) nbr from v_demande where etat='Accepté' and  $clause")->fetch()->nbr;
+$demande_rejete=$cn->query("select count(*) nbr from v_demande where etat='Refusé' and  $clause")->fetch()->nbr;
 ?>
 <div class="row" data-aos="fade-up" >
     <div class="col-12 col-sm-6 col-md-3">

@@ -88,7 +88,7 @@ CREATE or replace VIEW v_demande AS
 SELECT 
 d.*,
 CONCAT(u.titre,' ',u.nom,' ',prenom) user_nom,telephone,email,
-e.lib epidemie_lib,i.lib instance_lib,
+e.lib epidemie_lib,i.lib instance_lib,o.id org_id,
 o.nom org_nom,o.type_acteur org_type,o.siege org_siege
 FROM demande d
 JOIN user u ON u.id=d.user_id
@@ -108,3 +108,5 @@ select
 d.*,n.signataire_id,s.nom sign_nom,s.titre sign_titre
 from v_demande d join note_accredit n on n.demande_id=d.id
 join signataire_accredit s on s.id=n.signataire_id;
+
+-- super vues

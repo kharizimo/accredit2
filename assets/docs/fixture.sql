@@ -1,5 +1,6 @@
 insert into organisation(nom,type_acteur) values('OMS','ONG Internationale');
 insert into organisation(nom,type_acteur) values('UG-PDSS','ONG Internationale');
+insert into organisation(nom,type_acteur) values('INSP','Instutition Gouvernementale');
 
 INSERT INTO zone_sante(province, zone) VALUES ('Kinshasa', 'Bandalungwa');
 INSERT INTO zone_sante(province, zone) VALUES ('Kinshasa', 'Barumbu');
@@ -43,3 +44,9 @@ insert into instance(lib,obs,epidemie_id,param) values('Vague 1','Première vagu
 
 insert into signataire_accredit(nom,titre) values('Dr. MWAMBA KAZADI Dieudonné','Directeur Général');
 insert into signataire_accredit(nom,titre) values('Dr. MUKENYI BADIBANGA','Directeur Général-Adjoint');
+
+-- inserer un utilisateur 
+insert into user(titre,nom,prenom, email, telephone,pwd,profile,role,organisation_id) values
+('Mr.','MAKANZU','Anaclet','mak@gmail.com','0823566425','1234','Interne','Editeur',3);
+insert into user(titre,nom,prenom, email, telephone,pwd,profile,role,organisation_id) values
+('Mme','ODIA','Christelle','christa@gmail.com','0837866425','1234','Interne','Viewer',3);

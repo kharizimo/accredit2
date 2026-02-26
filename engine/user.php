@@ -12,6 +12,13 @@ if($_a=='login'){
     }else{$l='login?err=1';}
     
 }
+if($_a=='update-org'):
+    $id=$cn->query("select organisation_id id from user where id={$_SESSION['user-id']}")->fetch()->id;
+    $siege=htmlspecialchars($siege);
+    $sql="update organisation set siege='$siege' where id=$id";
+    $cn->exec($sql);
+    $l='org';
+endif;
 if($_a=='register'){
     if($pwd!=$confirm){$l='?err=1';}
     else{

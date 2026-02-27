@@ -79,9 +79,7 @@ $province=array_map(function($item){return $item->province;},json_decode($cn->qu
                 <th>Zone à rique</th>
                 <th width="1%"></th>
             </tr></thead>
-            <tbody>
-                <tr><td colspan="4" class="text-center">Pas de donnée</td></tr>
-            </tbody>
+            <tbody></tbody>
         </table></div>
     </div>
     <div class="card card-success card-outline" >
@@ -102,8 +100,10 @@ $province=array_map(function($item){return $item->province;},json_decode($cn->qu
 <script>
     function load_table(){
         const zones=JSON.parse(document.getElementById('zones').value)
+        if(zones.length==0){document.querySelector('#table-zone tbody').innerHTML=`<tr><td colspan="4" class="text-center">Pas de donnée</td></tr>`;return}
+        else{document.querySelector('#table-zone tbody').innerHTML=''}
         zones.forEach((e,i)=>{
-            document.querySelector('table-zone tbody').innerHTML+=`
+            document.querySelector('#table-zone tbody').innerHTML+=`
             <tr>
                 <td>${e.province}</td>
                 <td>${e.couverture.join()}</td>
@@ -145,7 +145,7 @@ $province=array_map(function($item){return $item->province;},json_decode($cn->qu
             risque:risque ? Array.from(risque.selectedOptions).map(option => option.value) : []
         })
         document.getElementById('zones').value=JSON.stringify(zones)
-        alert(document.getElementById('zones').value)
+        
         load_table()
         
     }

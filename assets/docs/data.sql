@@ -46,7 +46,7 @@ create or replace table instance(
     create_at datetime default current_timestamp,
     update_at datetime default current_timestamp on update current_timestamp,
     obs text,
-    param json default '{}',
+    zones json default '[]',
     epidemie_id int references epidemie(id),
     etat enum('En cours','Terminé') default 'En cours' -- Terminé
 );
@@ -110,3 +110,17 @@ from v_demande d join note_accredit n on n.demande_id=d.id
 join signataire_accredit s on s.id=n.signataire_id;
 
 -- super vues
+CREATE OR REPLACE VIEW v_epidemie AS 
+SELECT *,
+(SELECT COUNT(*) FROM instance i WHERE e.id=i.epidemie_id) n_instance,
+(SELECT COUNT(*) FROM instance i JOIN demande d ON i.id=d.instance_id WHERE e.id=i.epidemie_id AND d.etat='Accepté') n_demande,
+(SELECT coalesce(sum(budget),0) FROM instance i JOIN demande d ON i.id=d.instance_id WHERE e.id=i.epidemie_id AND d.etat='Accepté')
+budget
+ FROM epidemie e 
+;
+CREATE OR REPLACE VIEW v_instance as
+SELECT i.*,e.lib epidemie_lib,
+(SELECT COUNT(*) FROM demande d where d.instance_id=i.id) n_demande,
+COALESCE((SELECT SUM(budget) FROM demande d where d.instance_id=i.id),0) budget
+ FROM epidemie e 
+JOIN instance i ON e.id=i.epidemie_id;

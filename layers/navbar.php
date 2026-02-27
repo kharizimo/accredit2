@@ -16,7 +16,8 @@
           <li class="nav-item"><a href="./" class="nav-link">Accueil</a></li>
           <li class="nav-item"><a href="list-demande" class="nav-link">Mes demandes</a></li>
           <?php if($_user->role=='Editeur'): ?>
-          <li class="nav-item"><a href="list-epidemie" class="nav-link">Epidémies</a></li>
+          <li class="nav-item"><a href="epidemie" class="nav-link">Epidémies</a></li>
+          <li class="nav-item"><a href="instance" class="nav-link">Instances</a></li>
           <?php endif?>
           <?php if($_user->role=='Point Focal'): ?>
           <li class="nav-item"><a href="users" class="nav-link">Utilisateurs</a></li>

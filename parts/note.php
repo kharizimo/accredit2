@@ -113,7 +113,7 @@ $base64 = base64_encode($image_data);
                 <table class="w-100"><tr>
                     <td width="50%"><img src="data:image/png;base64,<?= $base64 ?>"   alt=""></td>
                     <td width="50%" style="text-align: center; margin-top:100px">
-                        Fait Kinshasa, le <?php $date=new DateTime($data->update_at);echo $date->format('d/m/Y') ?> <br><br>
+                        Fait Kinshasa, le <?php $date=new DateTime($data->note_create_at);echo $date->format('d/m/Y') ?> <br><br>
                         <b><?= $data->sign_nom ?></b><br>
                         <span><?= $data->sign_titre ?></span>
                     </td>

@@ -25,7 +25,7 @@ $rows=$cn->query($sql)->fetchAll();
                     <td><?= $r->create_at ?></td>
                     <td><?= $r->etat ?></td>
                     <td>
-                        <div class="btn-group"><a href="" class="btn btn-sm btn-default"><span class="fa fa-eye"></span></a><a href="" class="btn btn-sm btn-default"><span class="fa fa-trash"></span></a></div>
+                        <div class="btn-group"><a href="instance-form?id=<?= $r->id ?>" class="btn btn-sm btn-default"><span class="fa fa-eye"></span></a><a href="engine/instance/delete?id=<?= $r->id ?>" class="btn btn-sm btn-default"><span class="fa fa-trash"></span></a></div>
                     </td>
                 </tr><?php endforeach?></tbody>
             </table>

@@ -100,12 +100,14 @@ JOIN user u ON u.id=d.user_id
 create or replace table note_accredit(
     id int(5) zerofill auto_increment primary key,
     demande_id int references demande(id),
-    signataire_id int references signataire_accredit(id)
+    signataire_id int references signataire_accredit(id),
+    create_at datetime default current_timestamp on update current_timestamp
 );
 
 create or replace view v_note_accredit as
 select 
-d.*,n.signataire_id,s.nom sign_nom,s.titre sign_titre
+d.*,n.signataire_id,s.nom sign_nom,s.titre sign_titre,
+n.create_at note_create_at
 from v_demande d join note_accredit n on n.demande_id=d.id
 join signataire_accredit s on s.id=n.signataire_id;
 

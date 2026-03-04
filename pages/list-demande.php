@@ -18,7 +18,8 @@ $colors=[
     </tr></thead>
     <tbody>
         <?php 
-        $sql="select * from v_demande";
+        $clause=$_user->profile=='Externe'?"org_id='$_user->organisation_id'":"1";
+        $sql="select * from v_demande where $clause";
         $r=$cn->query($sql)->fetchAll();
         foreach($r as $item):
         ?>
@@ -32,7 +33,7 @@ $colors=[
                 <small><?= $item->date_fin_est ?></small>
             </td>
             <td>
-                FAO <br>
+                <?= $item->org_nom ?> <br>
                 <small><?= $item->user_nom ?></small>
             </td>
             <td><?= count(json_decode($item->rh)) ?></td>

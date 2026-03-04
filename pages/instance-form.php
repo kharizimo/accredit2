@@ -1,29 +1,35 @@
 <?php
 $rows_epidemie=$cn->query("select * from epidemie")->fetchAll();
+$data=$cn->query("select * from v_instance where id=$id")->fetch();
 ?>
 <div class="row"><div class="col"><form action="engine/instance/submit">
     <input type="hidden" name="id" value="<?= $id ?>">
+    <input type="hidden" name="zones" value="[]">
     <div class="card card-warning card-body card-outline">
         <div class="row">
             <div class="col-md-6">
                 <div class="form-group">
                     <label for="">Resurgence</label>
-                    <input type="text" name="lib" class="form-control">
+                    <input type="text" name="lib" class="form-control" value="<?= $data->lib??'' ?>">
                 </div>
                 <div class="form-group">
                     <label for="">Epidemie</label>
                     <select name="epidemie_id" id="epidemie_id" class="form-control"><?= array_reduce($rows_epidemie,function($carry,$item){
-                        return$carry.'<option value="'.$item->id.'">'.$item->lib.'</option>';
+                        global $data;
+                        $selected=($data->epidemie_id??'')==$item->id?'selected':'';
+                        return$carry.'<option value="'.$item->id.'" '.$selected.'>'.$item->lib.'</option>';
                     },'') ?></select>
                 </div>
                 <div class="form-group">
                     <label for="">Details</label>
-                    <textarea name="obs" id="obs" class="form-control"></textarea>
+                    <textarea name="obs" id="obs" class="form-control"><?= $data->obs??'' ?></textarea>
                 </div>
                 <div class="form-group">
                     <label for="">Etat</label>
                     <select name="etat" id="etat" class="form-control"><?= array_reduce(['En cours','Terminé'],function($carry,$item){
-                        return $carry.'<option>'.$item.'</option>';
+                        global $data;
+                        $selected=($data->etat??'')==$item?'selected':'';
+                        return $carry.'<option value="'.$item.'" '.$selected.'>'.$item.'</option>';
                     }) ?></select>
                 </div>
                 <div class="text-right"><button type="submit" class="btn btn-primary">Soumettre</button></div>
@@ -80,10 +86,13 @@ $rows_epidemie=$cn->query("select * from epidemie")->fetchAll();
         })
     }
     function submit_zone(){
+        alert()
+        let rz=JSON.parse(document.getElementById('zones').value)
         const r={
             province:document.getElementById('province').value,
-            zones:Array.from(document.getElementById('zone').selectedOptions).map(e=>e.value)
+            // zones:Array.from(document.getElementById('zone').selectedOptions).map(e=>e.value)
         }
+        
         rz.push(r);
         document.getElementById('zones').value=JSON.stringify(rz)
         document.querySelector('#table-zone tbody').innerHTML+=`
@@ -92,5 +101,6 @@ $rows_epidemie=$cn->query("select * from epidemie")->fetchAll();
                 <td>${r.zones.join(', ')}</td>
                 <td><button type="button" class="btn btn-sm btn-danger" onclick="delete_zone(${rz.length-1})">Supprimer</button></td>
             </tr>`
+            
     }
 </script>

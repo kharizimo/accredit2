@@ -2,7 +2,7 @@
 $instance=$cn->query("select * from v_instance where id=$id")->fetch();
 $user=$cn->query("select * from v_user where id={$_SESSION['user-id']}")->fetch();
 $step ??=1;
-
+$title="Demande d'accréditation"
 ?>
 <style>
     .card-header .card-title{text-transform: uppercase;}

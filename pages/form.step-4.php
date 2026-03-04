@@ -9,10 +9,10 @@ $engagement=[
         <div class="card-header"><div class="card-title">Engagement et coordination</div></div>
         <div class="card-body">
             <?= checks($engagement,'engagement') ?>
-            <input type="checkbox" class="autre" data-target="box1"> &nbsp; Autre
-            <div class="form-group d-none" id="box1">
+            <input type="checkbox" class="autre" data-target="box4"> &nbsp; Autre
+            <div class="form-group d-none" id="box4">
                 <label for="">Préciser</label>
-                <input type="text" class="form-control">
+                <input type="text" name="engagement[]" class="form-control">
             </div>
             <hr>
             <label for="">Personne désignée pour le suivi des activités</label><br>

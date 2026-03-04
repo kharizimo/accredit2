@@ -38,7 +38,7 @@ $province=array_map(function($item){return $item->province;},json_decode($cn->qu
             <input type="checkbox" class="autre" id="ch1" data-target="box1"> &nbsp; Autre
             <div id="box1" class="form-group d-none">
                 <label for="">Préciser</label>
-                <input type="" class="form-control">
+                <input type="text" name="domaine_intervention[]" class="form-control">
             </div>
         </div>
     </div>
@@ -91,7 +91,7 @@ $province=array_map(function($item){return $item->province;},json_decode($cn->qu
             <input type="checkbox" class="autre" data-target="box2"> &nbsp; Autre
             <div class="form-group d-none" id="box2">
                 <label for="">Préciser</label>
-                <input type="text" class="form-control">
+                <input type="text" name="site_intervention[]" class="form-control">
             </div>
         </div>
     </div>
@@ -102,13 +102,14 @@ $province=array_map(function($item){return $item->province;},json_decode($cn->qu
         const zones=JSON.parse(document.getElementById('zones').value)
         if(zones.length==0){document.querySelector('#table-zone tbody').innerHTML=`<tr><td colspan="4" class="text-center">Pas de donnée</td></tr>`;return}
         else{document.querySelector('#table-zone tbody').innerHTML=''}
+        
         zones.forEach((e,i)=>{
             document.querySelector('#table-zone tbody').innerHTML+=`
             <tr>
                 <td>${e.province}</td>
                 <td>${e.couverture.join()}</td>
                 <td>${e.risque.join()}</td>
-                <td><button class="btn btn-default btn-sm"><span class="fa fa-trash"></span></button></td>
+                <td><button type="button" onclick="remove_zone(${i})" class="btn btn-default btn-sm"><span class="fa fa-trash"></span></button></td>
             </tr>
             `
         })
@@ -129,7 +130,7 @@ $province=array_map(function($item){return $item->province;},json_decode($cn->qu
             autre_zone.reduce((carry,item)=>{
                 return carry+`<option>${item}</option>`
             },'')
-            $('.select2').val(null)
+            $('.select2').select2()
         })
     }
     function add_zone(){
@@ -148,6 +149,12 @@ $province=array_map(function($item){return $item->province;},json_decode($cn->qu
         
         load_table()
         
+    }
+    function remove_zone(index){
+        let zones=JSON.parse(document.getElementById('zones').value)
+        zones.splice(index,1)
+        document.getElementById('zones').value=JSON.stringify(zones)
+        load_table()
     }
     load_zone()
     load_table()

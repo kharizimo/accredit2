@@ -1,6 +1,10 @@
 <?php 
 if($_a=='submit'){
-    $zones="[]";
+    $domaine_intervention=$domaine_intervention?array_filter($domaine_intervention,function($v){return $v!='';}):[];
+    $site_intervention=$site_intervention?array_filter($site_intervention,function($v){return $v!='';}):[];
+    $modalite=$modalite?array_filter($modalite,function($v){return $v!='';}):[];
+    $engagement=$engagement?array_filter($engagement,function($v){return $v!='';}):[];
+    
     $sql="insert into demande(
         user_id,
         instance_id,
@@ -156,4 +160,15 @@ if($_a=='load-rm'){
     </tr>
     <?php $r.=ob_get_clean();
     echo $r;
+}
+if($_a=='etat'){
+    $obs=str_replace("'","\'",$raison_refus);
+    $sql="update demande set raison_refus='$raison_refus',etat='$etat' where id=$id";
+    $cn->exec($sql);
+
+    if($etat='Accepté'){
+        $sql="insert into note_accredit(demande_id,signataire_id) values($id,$signataire_id)";
+        $cn->exec($sql);
+    }
+    $l="view?id=$id";
 }

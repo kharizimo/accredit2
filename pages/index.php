@@ -5,7 +5,7 @@ if(!isset($_SESSION['user-id'])){
     exit();
 }
 
-$vague=$cn->query('select v.*,e.lib epidemie_lib from instance v join epidemie e on e.id=v.epidemie_id')->fetchAll();
+$vague=$cn->query("select v.*,e.lib epidemie_lib from instance v join epidemie e on e.id=v.epidemie_id where v.etat='En cours'")->fetchAll();
 $demandes=$cn->query('select d.*,v.lib as instance_lib,e.lib as epidemie_lib from demande d join instance v on v.id=d.instance_id join epidemie e on e.id=v.epidemie_id where user_id='.$_SESSION['user-id'])->fetchAll();
 
 $clause='1';

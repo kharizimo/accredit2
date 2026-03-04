@@ -17,10 +17,10 @@ $modalite=[
             </div>
             <label for="">Modalité de financement</label> <br>
             <?= checks($modalite,'modalite') ?>
-            <input type="checkbox" class="autre" data-target="box1"> &nbsp; Autre
-            <div class="form-group d-none" id="box1">
+            <input type="checkbox" class="autre" data-target="box3"> &nbsp; Autre
+            <div class="form-group d-none" id="box3">
                 <label for="">Préciser</label>
-                <input type="text" class="form-control">
+                <input type="text" name="modalite[]" class="form-control">
             </div>
         </div>
     </div>

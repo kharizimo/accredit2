@@ -4,12 +4,17 @@ if($_a=='submit'){
     $zones='[]';
     if($id){
         // update
-        // $sql=""
+        $sql="update instance set epidemie_id='$epidemie_id',lib='$lib',obs='$obs',zones='$zones',etat='$etat' where id=$id";
     }
     else{
         // add
         $sql="insert into instance(epidemie_id,lib,obs,zones) values('$epidemie_id','$lib','$obs','$zones')";
     }
+    $cn->exec($sql);
+    $l='instance';
+}
+if($_a=='delete'){
+    $sql="delete from instance where id=$id";
     $cn->exec($sql);
     $l='instance';
 }

@@ -38,3 +38,22 @@ if($_a=='add'){
     $cn->exec($sql);
     $l='users';
 }
+if($_a=='profil'){
+    $sql="update user set nom='$nom', prenom='$prenom',email='$email',telephone='$telephone' where id={$_SESSION['user-id']} ";
+    $cn->exec($sql);
+    $l='profil';
+}
+if($_a=='pwd'){
+    
+    if($old!=$cn->query("select pwd from user where id='{$_SESSION['user-id']}'")->fetch()->pwd){
+        $l="pwd?err=old";
+    }
+    elseif($pwd!=$confirm){$l='pwd?err=confirm';}
+    else{
+        $sql="update user set pwd='$pwd' where id='{$_SESSION['user-id']}'";
+        echo $sql;
+        $cn->exec($sql);
+        $l='.';
+    }
+    
+}
